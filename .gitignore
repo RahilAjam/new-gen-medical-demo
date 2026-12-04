@@ -1,0 +1,31 @@
+# OS-generated files
+.DS_Store
+Thumbs.db
+.localized
+.env
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OpenCode / agent tooling (environment config, not site source)
+.agents/
+
+# Reanimate tooling artefacts (not part of the shipped site)
+.reanimate/
+*.mp4
+frames/
+sheets/
+
+# Dependency / lock files (no npm/build step for the site)
+node_modules/
+package-lock.json
+bun.lockb
+package.json
+
+# Logs
+*.log
+npm-debug.log*

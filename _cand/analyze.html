@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>
+<script>
+const files = ["out/hero-lab.jpg", "out/why-lab.jpg", "out/visit-lab.jpg"];
+const out = [];
+function load(src) {
+  return new Promise((res) => {
+    const im = new Image();
+    im.onload = () => {
+      const c = document.createElement("canvas");
+      c.width = 64; c.height = 64;
+      const x = c.getContext("2d");
+      x.drawImage(im, 0, 0, 64, 64);
+      const d = x.getImageData(0, 0, 64, 64).data;
+      let r = 0, g = 0, b = 0, lum = 0, min = 255, max = 0;
+      for (let i = 0; i < d.length; i += 4) {
+        r += d[i]; g += d[i+1]; b += d[i+2];
+        const L = 0.2126*d[i] + 0.7152*d[i+1] + 0.0722*d[i+2];
+        lum += L; if (L < min) min = L; if (L > max) max = L;
+      }
+      const n = d.length / 4;
+      out.push({ src, w: im.naturalWidth, h: im.naturalHeight, avg: [Math.round(r/n), Math.round(g/n), Math.round(b/n)], lum: Math.round(lum/n), min: Math.round(min), max: Math.round(max) });
+      res();
+    };
+    im.onerror = () => { out.push({ src, err: "load" }); res(); };
+    im.src = src;
+  });
+}
+(async () => {
+  for (const f of files) await load(f);
+  document.title = JSON.stringify(out);
+})();
+</script>
+</body>
